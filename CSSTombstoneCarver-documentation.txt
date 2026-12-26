@@ -1,0 +1,58 @@
+{{Infobox Wikipedia user script
+| name        = CSSTombstoneCarver
+| desc        = Adds highlighting rules for deleted or redirected pages to your common.css with one click.
+| author      = [[User:Widgetkid|Widgetkid]]
+| status      = Beta
+| source      = [[User:Widgetkid/CSSTombstoneCarver.js]]
+| skins       = Vector 2022, Vector, Monobook, Timeless
+| released    = December 26, 2026
+| updated     = December 26, 2026
+}}
+'''CSSTombstoneCarver''' is a user script for editors who keep track of deleted or redirected articles by highlighting links to them. Instead of editing your [[Special:MyPage/common.css|common.css]] by hand, click '''Carve Tombstone''' and the script adds the rules for you. Highlighted links appear in bright blue (<code>#04D9FF</code>) on a black background.
+
+== Features ==
+* '''One-click carving:''' Adds a ''Carve Tombstone'' link to the '''Actions''' section of the '''Tools''' menu on article, talk, draft, and draft talk pages. There is no confirmation step.
+* '''Covers related pages:''' Highlights the article and its talk page. From a draft or draft talk page, it also highlights the draft and draft talk pages.
+* '''Tidy placement:''' New rules go directly below the <code>/* GRAVEYARD */</code> line, so the newest tombstones are on top.
+* '''Self-setup:''' If the <code>/* GRAVEYARD */</code> line is missing, the script adds it at the top of your common.css and tells you. If you have no common.css yet, it creates one.
+* '''Safe with unusual titles:''' Quotation marks and backslashes in page names are escaped.
+
+== Installation ==
+# Copy the following line:
+#: <code><nowiki>importScript( 'User:Widgetkid/CSSTombstoneCarver.js' ); // Backlink: [[User:Widgetkid/CSSTombstoneCarver.js]]</nowiki></code>
+# Paste it into your [[Special:MyPage/common.js|common.js]] page.
+# Save the page and [[Wikipedia:Bypass your cache|bypass your cache]] (<code>Ctrl+F5</code> on Windows/Linux, or <code>Cmd+Shift+R</code> on Mac).
+
+== Usage ==
+# Visit the page you want to tombstone. To tombstone a redirect, first click the ''Redirected from'' link so that you are on the redirect page itself.
+# Click '''Carve Tombstone''' in the '''Tools''' menu, under '''Actions'''.
+# Wait for the message ''Tombstone carved for <page name>''. Reload any open page to see the highlighting.
+
+For example, carving from the article or talk page of ''Example'' adds:
+
+<syntaxhighlight lang="css">
+/* GRAVEYARD */
+a[title="Example"] {color: #04D9FF; background: black;}
+a[title="Talk:Example"] {color: #04D9FF; background: black;}
+</syntaxhighlight>
+
+Carving from the draft or draft talk page also adds:
+
+<syntaxhighlight lang="css">
+a[title="Draft:Example"] {color: #04D9FF; background: black;}
+a[title="Draft talk:Example"] {color: #04D9FF; background: black;}
+</syntaxhighlight>
+
+Each save is marked as a minor edit, adds your common.css to your watchlist, and has an edit summary naming the page and this script.
+
+== Limitations ==
+* '''Red links are not highlighted.''' A link to a deleted (nonexistent) page has <code>(page does not exist)</code> added to its title, so these rules do not match it.
+* '''Duplicates are allowed.''' Carving the same page twice adds the lines twice.
+* '''Subpages keep their full name.''' Carving from <code>Talk:Example/GA1</code> creates rules for <code>Example/GA1</code>, not <code>Example</code>.
+* '''Exact marker.''' The line must read exactly <code>/* GRAVEYARD */</code>, with nothing else on it. Otherwise the script adds a new one.
+* There is no undo button. To remove a tombstone, edit your common.css or use its page history.
+
+== Change log ==
+* '''v1.0''' (December 26, 2026): Initial version.
+
+[[Category:Wikipedia scripts]]
